@@ -1,0 +1,29 @@
+{
+  "name": "oh-my-design",
+  "version": "0.1.0",
+  "description": "Claude Code skill: code-agent UI prototyping loop — write React, render, screenshot, iterate, return selection to main conversation",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && npx playwright install chromium",
+    "shoot": "node lib/shoot.ts",
+    "serve": "node lib/serve.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  },
+  "engines": {
+    "node": ">=23"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "@types/react": "^18.3.28",
+    "@types/react-dom": "^18.3.7",
+    "esbuild": "^0.28.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^6.0.3"
+  }
+}
