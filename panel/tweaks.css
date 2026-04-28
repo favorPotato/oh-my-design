@@ -5,6 +5,7 @@
 #tweaks {
   position: fixed; bottom: 16px; right: 16px;
   background: #18181b; color: #fafafa;
+  color-scheme: dark;
   border-radius: 14px;
   padding: 16px;
   font-family: 'Inter', system-ui, sans-serif;

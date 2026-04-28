@@ -1,9 +1,28 @@
 {
   "name": "oh-my-design",
   "version": "0.1.0",
-  "description": "Claude Code skill: code-agent UI prototyping loop — write React, render, screenshot, iterate, return selection to main conversation",
+  "description": "Agent skill: tight UI prototyping loop — write React, render, screenshot, iterate, hand selection back to the main conversation",
+  "keywords": [
+    "agent-skill",
+    "ui-prototyping",
+    "react",
+    "tsx",
+    "playwright",
+    "esbuild",
+    "design",
+    "mockup"
+  ],
+  "homepage": "https://github.com/favorPotato/oh-my-design#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/favorPotato/oh-my-design.git"
+  },
+  "bugs": {
+    "url": "https://github.com/favorPotato/oh-my-design/issues"
+  },
+  "author": "favorPotato",
+  "license": "MIT",
   "type": "module",
-  "private": true,
   "scripts": {
     "setup": "npm install && npx playwright install chromium",
     "shoot": "node lib/shoot.ts",
@@ -16,7 +35,6 @@
   "engines": {
     "node": ">=23"
   },
-  "license": "MIT",
   "devDependencies": {
     "@types/node": "^25.6.0",
     "@types/react": "^18.3.28",
