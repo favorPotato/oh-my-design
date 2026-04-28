@@ -1,0 +1,58 @@
+/* panel/tweaks.css — styles for the Tweaks panel (#tweaks namespace).
+   Imported by examples/index.html (and by any agent-produced index.html
+   under .design/<slug>/) via <link rel="stylesheet">. */
+
+#tweaks {
+  position: fixed; bottom: 16px; right: 16px;
+  background: #18181b; color: #fafafa;
+  border-radius: 14px;
+  padding: 16px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  z-index: 9999;
+  width: 280px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.28);
+}
+
+#tweaks h4 {
+  margin: 0 0 8px;
+  font-size: 10px; letter-spacing: 1.2px;
+  color: #a1a1aa; text-transform: uppercase; font-weight: 600;
+}
+
+#tweaks .group { margin-bottom: 12px; }
+#tweaks .row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+#tweaks button.opt {
+  background: #27272a; color: #fafafa; border: 1px solid #3f3f46;
+  border-radius: 999px; padding: 5px 10px; font-size: 11px;
+  cursor: pointer; font-family: inherit;
+  transition: all 0.12s ease;
+}
+#tweaks button.opt:hover { background: #3f3f46; }
+#tweaks button.opt.active { background: #fafafa; color: #18181b; border-color: #fafafa; }
+
+#tweaks textarea {
+  width: 100%; box-sizing: border-box;
+  background: #27272a; color: #fafafa;
+  border: 1px solid #3f3f46;
+  border-radius: 8px; padding: 8px 10px;
+  font-family: inherit; font-size: 12px;
+  resize: vertical; min-height: 64px;
+}
+#tweaks textarea::placeholder { color: #71717a; }
+
+#tweaks .actions { display: flex; gap: 8px; margin-top: 10px; }
+
+#tweaks button.action {
+  flex: 1; padding: 8px 12px;
+  font-size: 12px; font-weight: 600;
+  border-radius: 8px; border: none;
+  cursor: pointer; font-family: inherit;
+}
+#tweaks button.iterate { background: #3f3f46; color: #fafafa; }
+#tweaks button.iterate:hover { background: #52525b; }
+#tweaks button.ship    { background: #22c55e; color: #052e16; }
+#tweaks button.ship:hover { background: #16a34a; color: #fff; }
+
+#tweaks .submitted { text-align: center; padding: 12px; color: #a1a1aa; font-size: 12px; }

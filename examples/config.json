@@ -1,0 +1,15 @@
+{
+  "title": "oh-my-design — pipeline smoke test",
+  "variants": [
+    { "key": "VariantA", "label": "Cool monochrome" },
+    { "key": "VariantB", "label": "Warm contrast" }
+  ],
+  "frames": ["bare", "android", "ios", "desktop"],
+  "themes": ["light", "dark"],
+  "defaults": {
+    "view": "canvas",
+    "variant": null,
+    "frame": "bare",
+    "theme": "light"
+  }
+}

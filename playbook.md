@@ -1,10 +1,7 @@
 # UI tuning playbook
 
-Distilled from a long iteration session aligning a UI prototype to a web
-mockup, plus the 2026-04-27 subagent / screenshot / scoring policy
-revision and the tool-to-skill mindshift. The 3 rules + 3 appendices
-below are what the design agent must internalize before producing or
-judging visuals.
+The 3 rules + 3 appendices the design agent must internalize before producing
+or judging visuals. SKILL.md is the entry contract; this is the mechanism.
 
 ---
 
@@ -23,13 +20,6 @@ miss.
 | **A3** | named-entity ("shadcn / Linear style") | 2–3 candidates dual-track (1 strict + 1–2 variations) |
 | **A2** | adjective ("modern / playful")         | 3 candidates (baseline)                               |
 | **A1** | no anchor / vague ("a settings page")  | ask 1 funnel question first                           |
-
-Examples:
-
-- A4 → user uploads `inspiration.png` + "make it like this" → 1–2 high-fidelity
-- A3 → "use a shadcn-style button" → 2–3 (1 strict shadcn + 1–2 stylistic)
-- A2 → "make it feel modern" → 3 candidates exploring "modern"
-- A1 → "design a UI for me" → ask "Who's using this and what's the primary action?"
 
 **Apply at:** step 3 (writing variants).
 
@@ -56,13 +46,10 @@ noisy**. Sluggish / contradictory / preference-reversing users
 do happen. If (c) is silent or contradictory after 2 rounds,
 escalate (see escalation appendix).
 
-**Fallback if absolute scoring is unavoidable** (e.g. user explicitly
-asks "give it a score"): use **integer 1–5 scale only**. Never decimals
-(8.5 / 9.6) or percentages (0–100). G-Eval (arXiv:2303.16634) notes
-distortion in both 1–5 ("3 dominates") and 1–100 ("90/95 spike"); the
-proper fix is token-probability weighting, which we don't run here. 1–5
-is therefore an engineering compromise: narrower scale reduces free
-parameter space and hallucination surface, not a quantified superiority.
+**Fallback if absolute scoring is unavoidable** (user explicitly asks for a
+score): use **integer 1–5 only**. Never decimals (8.5 / 9.6) or percentages
+(0–100). Both 1–5 and 1–100 distort under LLM judging (G-Eval, arXiv:2303.16634);
+1–5 is the engineering compromise, not a quantified superiority.
 
 **Apply at:** step 5 and step 6 (handing to user).
 
@@ -78,8 +65,7 @@ is **almost always color-contrast**, not geometry:
 - fill color on its actual backdrop
 
 Only after color is ruled out should you suspect `clip` / shape / offset /
-z-order. Same-color invisibility gets repeatedly mistaken for clip-failure
-bugs.
+z-order.
 
 **Apply at:** step 5, and any time the user reports something "missing".
 
@@ -154,17 +140,17 @@ Skip a section only if it has no content; never invent content to fill it.
    Be specific. **If rationale is thin** (e.g. user clicked Ship without
    feedback), say so explicitly: *"User picked without comment."* Do NOT
    manufacture reasons.
-4. **Discarded variants** — for each non-selected export in
-   `variants.tsx`, one line: `VariantX — <one-line why dropped>`. If you
-   can't recall why, say *"discarded without recorded rationale"*.
-5. **Reading guide for the next reader** — explicit "read X, skip Y":
-    - **Read**: `project/variants.tsx` (find the selected export),
-      `project/selected.json`
-    - **Skip**: `project/shots/` (agent's self-critique, not reference),
-      `project/app.js` (esbuild output)
-    - **Consult**: `project/uploads/` if user supplied reference images,
-      `project/notes/` for iteration rationale, `project/drafts/` for
-      context on dropped approaches
+4. **Discarded variants** — for each candidate not selected, one line:
+   `<key> — <one-line why dropped>` (key matches `config.json:variants[].key`).
+   If you can't recall why, say *"discarded without recorded rationale"*.
+5. **Reading guide for the next reader** — explicit "read X, skip Y" against
+   the slug dir (paths relative to `<slug>/`):
+    - **Read**: the selected variant's source (whichever file holds it,
+      typically `variants.tsx`) and `selected.json`
+    - **Skip**: `shots/` (agent's self-critique, not reference) and `app.js`
+      (esbuild output)
+    - **Consult**: `uploads/` if user supplied reference images, `notes/`
+      for iteration rationale, `drafts/` for context on dropped approaches
 6. **Open questions** — anything the user didn't pin down (omit section
    if none).
 

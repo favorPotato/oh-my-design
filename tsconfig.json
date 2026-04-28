@@ -1,8 +1,8 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
 
     "strict": true,
@@ -15,10 +15,14 @@
     "resolveJsonModule": true,
     "forceConsistentCasingInFileNames": true,
 
+    "paths": {
+      "@panel/*": ["./panel/*"]
+    },
+
     "types": ["node", "react"],
 
     "jsx": "react-jsx"
   },
-  "include": ["lib/**/*.ts", "templates/**/*.ts", "templates/**/*.tsx"],
+  "include": ["lib/**/*.ts", "panel/**/*.ts", "panel/**/*.tsx", "examples/**/*.ts", "examples/**/*.tsx"],
   "exclude": ["node_modules"]
 }

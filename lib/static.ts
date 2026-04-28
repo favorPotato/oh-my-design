@@ -1,10 +1,18 @@
 // static.ts — minimal static-file HTTP handler shared by shoot.ts and
 // serve.ts. Both need to serve a project dir over http:// (file:// breaks
 // ESM module loading + can't run fetch('./config.json')).
+//
+// Special route: `/__panel/*` is served from <skillRoot>/panel/ so that
+// browser-side <link rel="stylesheet" href="/__panel/tweaks.css"> works
+// regardless of which project dir is the static root.
 
 import http from 'node:http';
 import path from 'node:path';
 import fs from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PANEL_DIR = path.resolve(__dirname, '..', 'panel');
 
 export const MIME: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -44,8 +52,18 @@ export async function handleStatic(
 
   const rawUrl = (req.url ?? '/').split('?')[0] ?? '/';
   const urlPath = decodeURIComponent(rawUrl);
-  let filePath = path.join(rootDir, urlPath === '/' ? 'index.html' : urlPath);
-  if (!filePath.startsWith(rootDir)) {
+
+  // /__panel/* → <skillRoot>/panel/* (cross-root alias for tweaks.css etc.)
+  let filePath: string;
+  let resolveRoot: string;
+  if (urlPath.startsWith('/__panel/')) {
+    resolveRoot = PANEL_DIR;
+    filePath = path.join(PANEL_DIR, urlPath.slice('/__panel/'.length));
+  } else {
+    resolveRoot = rootDir;
+    filePath = path.join(rootDir, urlPath === '/' ? 'index.html' : urlPath);
+  }
+  if (!filePath.startsWith(resolveRoot)) {
     res.writeHead(403); res.end('forbidden');
     return true;
   }
