@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-04-29
+
+### Fixed
+
+- Tweaks panel was always visible and biased screenshot review. Panel
+  now starts collapsed as a small ⚙ fab in the bottom-right corner;
+  click to expand, click × to collapse. The panel body uses the
+  `hidden` attribute when collapsed so its `data-testid` buttons still
+  respond to programmatic clicks (the screenshot pipeline keeps working
+  without UI changes).
+- `lib/shoot.ts` now injects `#tweaks { display: none !important }`
+  after every navigation, so screenshots are 100% free of panel chrome
+  (including the fab) and cannot bias a reviewing subagent.
+
+### Changed
+
+- `panel/tweaks.css` reorganized: `#tweaks` is now a transparent fixed
+  anchor; chrome (background, padding, radius, shadow) lives on the new
+  `.tweaks-body` and `.tweaks-fab` classes.
+
 ## [0.1.0] - 2026-04-28
 
 Initial release.
@@ -45,4 +65,5 @@ Initial release.
 - Ship-time README prompt (in `playbook.md`, lazy-loaded at step 7) for
   self-describing cross-conversation manifest.
 
+[0.1.1]: https://github.com/favorPotato/oh-my-design/releases/tag/v0.1.1
 [0.1.0]: https://github.com/favorPotato/oh-my-design/releases/tag/v0.1.0

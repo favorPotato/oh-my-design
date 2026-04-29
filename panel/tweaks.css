@@ -1,19 +1,44 @@
 /* panel/tweaks.css — styles for the Tweaks panel (#tweaks namespace).
    Imported by examples/index.html (and by any agent-produced index.html
-   under .design/<slug>/) via <link rel="stylesheet">. */
+   under .design/<slug>/) via <link rel="stylesheet">.
+
+   Layout: #tweaks is a transparent fixed anchor in the bottom-right
+   corner. Inside it, .tweaks-fab is the always-visible round toggle
+   button; .tweaks-body is the (initially hidden) options panel that
+   pops above the fab when expanded. */
 
 #tweaks {
   position: fixed; bottom: 16px; right: 16px;
+  z-index: 9999;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+#tweaks .tweaks-fab {
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: #18181b; color: #fafafa;
+  border: 1px solid #3f3f46;
+  font-size: 18px; line-height: 1;
+  cursor: pointer; font-family: inherit;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  color-scheme: dark;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+#tweaks .tweaks-fab:hover { background: #27272a; transform: scale(1.05); }
+#tweaks .tweaks-fab:focus-visible { outline: 2px solid #fafafa; outline-offset: 2px; }
+
+#tweaks .tweaks-body {
+  position: absolute; bottom: 52px; right: 0;
+  width: 280px;
   background: #18181b; color: #fafafa;
   color-scheme: dark;
   border-radius: 14px;
   padding: 16px;
-  font-family: 'Inter', system-ui, sans-serif;
   font-size: 12px;
-  z-index: 9999;
-  width: 280px;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.28);
 }
+#tweaks .tweaks-body[hidden] { display: none; }
 
 #tweaks h4 {
   margin: 0 0 8px;

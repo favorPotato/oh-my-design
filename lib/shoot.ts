@@ -84,6 +84,21 @@ async function main(): Promise<void> {
   });
   page.on('pageerror', err => console.log(`[shoot:pageerror] ${err.message}`));
 
+  // Hide the Tweaks panel entirely during screenshots so it cannot bias
+  // a reviewing agent's read. The panel's data-testid buttons are still
+  // in the DOM and respond to programmatic .click() through display:none,
+  // so state setup below is unaffected. Re-injected after every goto
+  // because each navigation rebuilds <head>.
+  const hideTweaks = async (): Promise<void> => {
+    await page.evaluate(() => {
+      if (document.getElementById('__tweaks-hide-style')) return;
+      const style = document.createElement('style');
+      style.id = '__tweaks-hide-style';
+      style.textContent = '#tweaks { display: none !important; }';
+      document.head.appendChild(style);
+    });
+  };
+
   // Wait for App.tsx to mount + initial layout to settle. fetch+render
   // is async (top-level await on config.json), so #root won't have
   // children immediately on `load`.
@@ -110,6 +125,7 @@ async function main(): Promise<void> {
       for (const theme of cfg.themes) {
         await page.goto(url, { waitUntil: 'load' });
         await waitForApp();
+        await hideTweaks();
 
         await clickTestId('view-focus');
         await clickTestId(`variant-${v.key}`);
@@ -130,6 +146,7 @@ async function main(): Promise<void> {
   // canvas-view shots (all variants side by side, one per theme)
   await page.goto(url, { waitUntil: 'load' });
   await waitForApp();
+  await hideTweaks();
   for (const theme of cfg.themes) {
     await clickTestId('view-canvas');
     await clickTestId(`theme-${theme}`);

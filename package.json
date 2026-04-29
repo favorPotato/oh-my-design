@@ -1,6 +1,6 @@
 {
   "name": "oh-my-design",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Agent skill: tight UI prototyping loop — write React, render, screenshot, iterate, hand selection back to the main conversation",
   "keywords": [
     "agent-skill",

@@ -3,10 +3,17 @@
 // submitting (Iterate / Ship). All state lives in the host App; this
 // component renders + dispatches.
 //
+// The panel is collapsed by default to a small ⚙ fab in the corner so
+// it does not interfere with screenshot review. Clicking the fab toggles
+// a full options body. The body is rendered with the `hidden` attribute
+// when collapsed so its data-testid buttons remain programmatically
+// clickable from shoot.ts (no UI flow needed to set state for shots).
+//
 // The host is expected to mount this into a `#tweaks` portal target,
 // so that #tweaks CSS in panel/tweaks.css applies. See
 // examples/index.html for the canonical mount.
 
+import { useState } from 'react';
 import type { FC } from 'react';
 import type {
   TweaksProps, ViewMode, FrameKey, ThemeName,
@@ -27,51 +34,72 @@ export const Tweaks: FC<TweaksProps> = (props) => {
     submitted, onSubmit,
   } = props;
 
-  if (submitted) return <Submitted />;
+  const [open, setOpen] = useState<boolean>(false);
+
+  if (submitted) {
+    return (
+      <div className="tweaks-body">
+        <Submitted />
+      </div>
+    );
+  }
 
   return (
     <>
-      <OptionGroup<ViewMode>
-        title="View"
-        options={['canvas', 'focus'] as const}
-        value={view}
-        onChange={setView}
-        testidPrefix="view"
-        labelFor={(v) => (v === 'canvas' ? 'All side-by-side' : 'Zoom one')}
-      />
+      <button
+        type="button"
+        className="tweaks-fab"
+        data-testid="panel-fab"
+        onClick={() => setOpen((o) => !o)}
+        aria-label={open ? 'Close Tweaks panel' : 'Open Tweaks panel'}
+        aria-expanded={open}
+      >
+        {open ? '×' : '⚙'}
+      </button>
 
-      {view === 'focus' && variants.length > 0 && (
-        <OptionGroup<string>
-          title="Variant"
-          options={variants.map((v) => v.key)}
-          value={variant}
-          onChange={setVariant}
-          testidPrefix="variant"
+      <div className="tweaks-body" hidden={!open}>
+        <OptionGroup<ViewMode>
+          title="View"
+          options={['canvas', 'focus'] as const}
+          value={view}
+          onChange={setView}
+          testidPrefix="view"
+          labelFor={(v) => (v === 'canvas' ? 'All side-by-side' : 'Zoom one')}
         />
-      )}
 
-      {frames.length > 1 && (
-        <OptionGroup<FrameKey>
-          title="Frame"
-          options={frames}
-          value={frame}
-          onChange={setFrame}
-          testidPrefix="frame"
-        />
-      )}
+        {view === 'focus' && variants.length > 0 && (
+          <OptionGroup<string>
+            title="Variant"
+            options={variants.map((v) => v.key)}
+            value={variant}
+            onChange={setVariant}
+            testidPrefix="variant"
+          />
+        )}
 
-      {themes.length > 1 && (
-        <OptionGroup<ThemeName>
-          title="Theme"
-          options={themes}
-          value={theme}
-          onChange={setTheme}
-          testidPrefix="theme"
-        />
-      )}
+        {frames.length > 1 && (
+          <OptionGroup<FrameKey>
+            title="Frame"
+            options={frames}
+            value={frame}
+            onChange={setFrame}
+            testidPrefix="frame"
+          />
+        )}
 
-      <Feedback value={feedback} onChange={setFeedback} />
-      <Actions onSubmit={onSubmit} />
+        {themes.length > 1 && (
+          <OptionGroup<ThemeName>
+            title="Theme"
+            options={themes}
+            value={theme}
+            onChange={setTheme}
+            testidPrefix="theme"
+          />
+        )}
+
+        <Feedback value={feedback} onChange={setFeedback} />
+        <Actions onSubmit={onSubmit} />
+      </div>
     </>
   );
 };
