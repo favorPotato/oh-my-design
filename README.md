@@ -1,3 +1,5 @@
+
+
 # oh-my-design
 
 An agent skill that gives a coding agent a tight UI prototyping loop:
@@ -40,7 +42,7 @@ oh-my-design/
 │   ├── shoot.ts              # bundle + Playwright screenshots
 │   └── serve.ts              # bundle + local HTTP for the Tweaks panel
 ├── tsconfig.json             # IDE type-checking only; Node runs lib/*.ts directly
-├── package.json              # esbuild + playwright + react@18 (devDeps)
+├── package.json              # playwright (dep) + esbuild + react@18 (devDeps)
 └── setup.sh                  # one-shot: npm install + playwright install chromium
 ```
 
